@@ -1,7 +1,7 @@
 # LIMS Module Documentation Index
 
-**Version:** 1.0  
-**Last Updated:** 2024
+**Version:** 2.0  
+**Last Updated:** 2026-04-05
 
 ---
 
@@ -122,6 +122,68 @@ This directory contains detailed requirements documents for all modules of the L
     - Test accreditation linkage
     - Compliance tracking
 
+### Infrastructure & Operations Modules *(Added v2.0 — Gap Analysis)*
+
+17. **[Notification & Alerts Module](17_Notification_Alerts_Module.md)**
+    - Multi-channel delivery (Email, SMS, In-App, WhatsApp)
+    - Notification templates with placeholders
+    - User notification preferences
+    - Queue management, retry, and escalation rules
+
+18. **[Audit Trail Module](18_Audit_Trail_Module.md)**
+    - Tamper-proof audit log with SHA-256 hash chain
+    - Complete before/after value capture for all changes
+    - Monthly integrity verification
+    - ALCOA+ and 21 CFR Part 11 compliance
+
+19. **[Reagent & Chemical Inventory Module](19_Reagent_Chemical_Inventory_Module.md)**
+    - Reagent master with CAS number, grade, and hazard data
+    - Lot/batch tracking and FEFO issuance
+    - Expiry management and low stock alerts
+    - Reagent consumption per test assignment
+
+20. **[Dashboard Module](20_Dashboard_Module.md)**
+    - Role-based dashboards (Lab Manager, Technician, Quality Manager, Billing, Admin)
+    - 7 widget types: counter, chart, list, calendar, alert banner
+    - Drag-and-drop customizable layout
+    - KPI caching and auto-refresh
+
+21. **[System Configuration Module](21_System_Configuration_Module.md)**
+    - Lab profile and branding
+    - Configurable number sequences with format tokens
+    - Password policy, session settings, and authentication config
+    - Email/SMS/integration credentials, working hours, and holiday calendar
+
+22. **[Document Management Module](22_Document_Management_Module.md)**
+    - Centralized SOP, method, certificate, and agreement repository
+    - Full document lifecycle: Draft → Review → Approved → Obsolete
+    - Version control with revision types (Major/Minor/Administrative)
+    - Expiry alerts and review date tracking
+
+23. **[Customer Self-Service Portal Module](23_Customer_Self_Service_Portal_Module.md)**
+    - Customer registration, login, and multi-user company accounts
+    - Online sample request submission and status tracking
+    - Report download with watermarking
+    - Invoice viewing and online payment gateway integration
+
+24. **[Personnel Competency Management Module](24_Personnel_Competency_Management_Module.md)**
+    - Staff qualification profiles (education, experience, certifications)
+    - Training plan management, session scheduling, and attendance records
+    - Competency assessment and supervisor sign-off
+    - Test authorization matrix gating unauthorized test assignments
+
+25. **[Environmental Monitoring Module](25_Environmental_Monitoring_Module.md)**
+    - Multi-area monitoring (labs, cold rooms, incubators, storage)
+    - Manual recording and automated IoT sensor integration
+    - Excursion detection, alerting, and corrective action tracking
+    - Environmental condition trend charts and compliance reports
+
+26. **[API & Integration Framework Module](26_API_Integration_Framework_Module.md)**
+    - Secure REST API with JWT + API key authentication
+    - Scope-based authorization and rate limiting
+    - Outbound webhooks for LIMS events
+    - Instrument result import and managed integration connectors (GST, payment, SMS)
+
 ---
 
 ## Document Structure
@@ -160,6 +222,18 @@ Each module document follows a consistent structure:
 - **Multi-Language** → Report Generation, Billing
 - **NABL Compliance** → Test Management, Report Generation
 
+### New Module Dependencies (v2.0)
+- **Notification & Alerts** → All modules (event-driven triggers)
+- **Audit Trail** → All modules (logs every action)
+- **Reagent Inventory** → Test Management, Sample Management
+- **Dashboard** → All modules (read-only aggregation)
+- **System Configuration** → All modules (provides settings)
+- **Document Management** → Test Management, Equipment, NABL
+- **Customer Portal** → Sample Management, Report Generation, Billing
+- **Personnel Competency** → Test Management (test authorization gating), User Management
+- **Environmental Monitoring** → Test Management (excursion flagging), Sample Management
+- **API & Integration Framework** → All modules (exposes data externally), Notification (connectors)
+
 ---
 
 ## Implementation Phases
@@ -190,7 +264,24 @@ Each module document follows a consistent structure:
 - Quality Control
 - NABL Compliance
 
-### Phase 6: Testing & Deployment (Month 12)
+### Phase 6: Infrastructure & Operations (Months 12-14) *(v2.0)*
+- Notification & Alerts
+- Audit Trail
+- System Configuration
+- Dashboard
+- Document Management
+
+### Phase 7: Extended Capabilities (Months 15-17) *(v2.0)*
+- Reagent & Chemical Inventory
+- Personnel Competency Management
+- Environmental Monitoring
+- Customer Self-Service Portal
+
+### Phase 8: Integration & API (Months 18-19) *(v2.0)*
+- API & Integration Framework
+- Instrument Integrations
+
+### Phase 9: Testing & Deployment (Month 20)
 - System Testing
 - User Acceptance Testing
 - Training
@@ -231,6 +322,18 @@ Each module document follows a consistent structure:
 - ✅ Multi-currency support
 - ✅ Regional compliance
 
+### Infrastructure Features *(v2.0)*
+- ✅ Multi-channel notifications (Email, SMS, In-App, WhatsApp)
+- ✅ Tamper-proof audit trail (ALCOA+, 21 CFR Part 11)
+- ✅ Reagent inventory with FEFO and expiry management
+- ✅ Role-based dashboards with KPI widgets
+- ✅ Centralized system configuration
+- ✅ Document management with approval workflow
+- ✅ Customer self-service portal with online payments
+- ✅ Personnel competency matrix and test authorization gating
+- ✅ Environmental monitoring with excursion alerts
+- ✅ REST API with webhooks and instrument integration
+
 ---
 
 ## Document Maintenance
@@ -261,6 +364,7 @@ For questions or clarifications on any module document, please contact:
 
 ---
 
-**Last Updated:** 2024  
-**Document Version:** 1.0
+**Last Updated:** 2026-04-05  
+**Document Version:** 2.0  
+**Change Summary (v2.0):** Added 10 new modules (17–26) identified through gap analysis. Updated module dependencies, implementation phases, and feature summary.
 
